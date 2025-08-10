@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROEL - Joyería de Lujo & Elegancia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header fijo */
+        .fixed-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e0e0e0;
+            z-index: 1000;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .left-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            color: #333;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .page-info {
+            background: rgba(0,0,0,0.1);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .right-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-btn {
+            background: linear-gradient(45deg, #8b4513, #a0522d);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .admin-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .admin-btn.active {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+        }
+
+        .cart-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #f44336;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Modal de login */
+        .login-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .login-modal.active {
+            display: flex;
+        }
+
+        .login-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .login-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .login-header h3 {
+            color: #333;
+            font-size: 18px;
+        }
+
+        .login-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .login-form .form-group {
+            margin-bottom: 0;
+        }
+
+        .login-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+
+        .login-btn {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: transform 0.2s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .login-error {
+            color: #dc3545;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .login-error.show {
+            display: block;
+        }
+
+        /* Menú lateral */
+        .sidebar {
+            position: fixed;
+            top: 70px;
+            left: -300px;
+            width: 280px;
+            height: calc(100vh - 70px);
+            background: white;
+            border-right: 1px solid #e0e0e0;
+            z-index: 900;
+            transition: left 0.3s ease;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar.open {
+            left: 0;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .menu-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: #007bff;
+            color: white;
+        }
+
+        .menu-item.has-submenu {
+            position: relative;
+        }
+
+        .menu-item.has-submenu::after {
+            content: '▶';
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item.has-submenu.open::after {
+            transform: rotate(90deg);
+        }
+
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .submenu.open {
+            max-height: 500px;
+        }
+
+        .submenu-item {
+            padding: 12px 20px 12px 40px;
+            cursor: pointer;
+            border-bottom: 1px solid #e0e0e0;
+            transition: background 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .submenu-item:hover, .submenu-item.active {
+            background: #007bff;
+            color: white;
+        }
+
+        .submenu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-count {
+            background: rgba(255,255,255,0.2);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        /* Panel de administración */
+        .admin-panel {
+            position: fixed;
+            top: 70px;
+            right: -400px;
+            width: 380px;
+            height: calc(100vh - 70px);
+            background: white;
+            border-left: 1px solid #e0e0e0;
+            z-index: 900;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .admin-panel.open {
+            right: 0;
+        }
+
+        .admin-header {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+            font-weight: bold;
+            color: #333;
+            position: relative;
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+
+        .admin-section {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .admin-section h4 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .btn-admin {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-admin:hover {
+            background: #0056b3;
+        }
+
+        .btn-admin.danger {
+            background: #dc3545;
+        }
+
+        .btn-admin.danger:hover {
+            background: #c82333;
+        }
+
+        .product-admin-item {
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            margin: 10px 0;
+            border-radius: 5px;
+            background: #f8f9fa;
+        }
+
+        .product-admin-item h5 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+
+        .product-admin-item p {
+            margin: 0;
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 850;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Contenido principal */
+        .main-content {
+            margin-top: 70px;
+            padding: 20px;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Producto card */
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .product-image-container {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .home-icon {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 8px;
+            padding: 8px;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .heart-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #f44336;
+        }
+
+        .view-icon {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .material-tag {
+            background: #ffc107;
+            color: #333;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .product-code {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            font-family: monospace;
+        }
+
+        .price-section {
+            margin-bottom: 15px;
+        }
+
+        .suggested-price {
+            font-size: 12px;
+            color: #999;
+            text-decoration: line-through;
+            margin-bottom: 3px;
+        }
+
+        .wholesale-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .add-cart-btn {
+            background: linear-gradient(45deg, #f44336, #e91e63);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 14px;
+            transition: transform 0.2s ease;
+        }
+
+        .add-cart-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Controles de navegación */
+        .nav-controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 800;
+        }
+
+        .nav-btn {
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0,0,0,0.9);
+        }
+
+        .nav-btn:disabled {
+            background: rgba(0,0,0,0.3);
+            cursor: not-allowed;
+        }
+
+        /* Modales */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+            gap: 15px;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quantity-btn {
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            width: 35px;
+            height: 35px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quantity-display {
+            min-width: 30px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .remove-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .cart-total {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .fixed-header {
+                padding: 10px 15px;
+            }
+            
+            .logo {
+                font-size: 20px;
+            }
+            
+            .main-content {
+                padding: 15px;
+            }
+            
+            .product-image-container {
+                height: 250px;
+            }
+
+            .admin-panel {
+                width: 100%;
+                right: -100%;
+            }
+
+            .login-content {
+                margin: 20px;
+                width: calc(100% - 40px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header fijo -->
+    <div class="fixed-header">
+        <div class="left-section">
+            <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+            <div class="logo">ROEL</div>
+            <div class="page-info" id="pageInfo">1 / 1</div>
+        </div>
+        <div class="right-section">
+            <button class="admin-btn" onclick="showAdminLogin()">👨‍💼 Admin</button>
+            <button class="cart-btn" onclick="openCart()">
+                🛒
+                <div class="cart-count" id="cartCount">0</div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal de login de admin -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-content">
+            <div class="login-header">
+                <h3>🔐 Acceso Administrativo</h3>
+                <button class="login-close" onclick="closeAdminLogin()">&times;</button>
+            </div>
+            <form class="login-form" onsubmit="validateLogin(event)">
+                <div class="form-group">
+                    <label>Usuario:</label>
+                    <input type="text" id="adminUser" placeholder="Ingrese el usuario" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña:</label>
+                    <input type="password" id="adminPass" placeholder="Ingrese la contraseña" required>
+                </div>
+                <button type="submit" class="login-btn">🚪 Iniciar Sesión</button>
+            </form>
+            <div class="login-error" id="loginError">
+                ❌ Usuario o contraseña incorrectos
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeSidebars()"></div>
+
+    <!-- Menú lateral principal -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">📋 Catálogo</div>
+        <div class="menu-item active" onclick="filterByCategory('todos')" data-category="todos">
+            <span>Todos</span>
+            <span class="item-count" id="count-todos">0</span>
+        </div>
+        <div class="menu-item has-submenu" onclick="toggleSubmenu('rodio-plateado')" data-category="rodio-plateado">
+            <span>Baño de rodio plateado</span>
+            <span class="item-count" id="count-rodio-plateado">0</span>
+        </div>
+        <div class="submenu" id="submenu-rodio-plateado"></div>
+        
+        <div class="menu-item has-submenu" onclick="toggleSubmenu('rodio-dorado')" data-category="rodio-dorado">
+            <span>Baño de rodio dorado</span>
+            <span class="item-count" id="count-rodio-dorado">0</span>
+        </div>
+        <div class="submenu" id="submenu-rodio-dorado"></div>
+        
+        <div class="menu-item has-submenu" onclick="toggleSubmenu('oro-ensamblado')" data-category="oro-ensamblado">
+            <span>Baño de oro ensamblado</span>
+            <span class="item-count" id="count-oro-ensamblado">0</span>
+        </div>
+        <div class="submenu" id="submenu-oro-ensamblado"></div>
+        
+        <div class="menu-item has-submenu" onclick="toggleSubmenu('bronce')" data-category="bronce">
+            <span>Bronce</span>
+            <span class="item-count" id="count-bronce">0</span>
+        </div>
+        <div class="submenu" id="submenu-bronce"></div>
+        
+        <div class="menu-item has-submenu" onclick="toggleSubmenu('acero')" data-category="acero">
+            <span>Acero</span>
+            <span class="item-count" id="count-acero">0</span>
+        </div>
+        <div class="submenu" id="submenu-acero"></div>
+    </div>
+
+    <!-- Panel de administración -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            👨‍💼 Panel de Administración
+            <button class="logout-btn" onclick="logoutAdmin()">Cerrar Sesión</button>
+        </div>
+        
+        <div class="admin-section">
+            <h4>➕ Agregar Producto</h4>
+            <div class="form-group">
+                <label>Nombre:</label>
+                <input type="text" id="productName" placeholder="Ej: ANILLO DAMA">
+            </div>
+            <div class="form-group">
+                <label>Código:</label>
+                <input type="text" id="productCode" placeholder="Ej: ABC123">
+            </div>
+            <div class="form-group">
+                <label>Material:</label>
+                <select id="productMaterial">
+                    <option value="rodio-plateado">Baño de rodio plateado</option>
+                    <option value="rodio-dorado">Baño de rodio dorado</option>
+                    <option value="oro-ensamblado">Baño de oro ensamblado</option>
+                    <option value="bronce">Bronce</option>
+                    <option value="acero">Acero</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Tipo:</label>
+                <select id="productType">
+                    <option value="anillos-dama">Anillos dama</option>
+                    <option value="aretes-topo">Aretes topo</option>
+                    <option value="aretes-gancho">Aretes gancho</option>
+                    <option value="brazaletes-dama">Brazaletes dama</option>
+                    <option value="cadenas-dama">Cadenas dama</option>
+                    <option value="cadenas-hombre">Cadenas hombre</option>
+                    <option value="candongas-dama">Candongas dama</option>
+                    <option value="dijes-dama">Dijes dama</option>
+                    <option value="earcuffs">Earcuffs</option>
+                    <option value="gargantillas">Gargantillas</option>
+                    <option value="huggies">Huggies</option>
+                    <option value="juegos-dama">Juegos dama</option>
+                    <option value="pulseras-dama">Pulseras dama</option>
+                    <option value="tobilleras-dama">Tobilleras dama</option>
+                    <option value="topos">Topos</option>
+                    <option value="accesorios-cabello">Accesorios para cabello</option>
+                    <option value="collares">Collares</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Precio sugerido:</label>
+                <input type="number" id="productPrice" placeholder="18000">
+            </div>
+            <div class="form-group">
+                <label>Precio mayorista:</label>
+                <input type="number" id="productWholesalePrice" placeholder="10500">
+            </div>
+            <div class="form-group">
+                <label>URL de imagen:</label>
+                <input type="text" id="productImage" placeholder="https://...">
+            </div>
+            <button class="btn-admin" onclick="addProduct()">Agregar Producto</button>
+        </div>
+
+        <div class="admin-section">
+            <h4>📦 Productos Existentes</h4>
+            <div id="productList"></div>
+        </div>
+
+        <div class="admin-section">
+            <h4>⚙️ Configuración</h4>
+            <div class="form-group">
+                <label>Número de WhatsApp:</label>
+                <input type="text" id="whatsappConfig" value="573242821055">
+            </div>
+            <button class="btn-admin" onclick="updateWhatsApp()">Actualizar WhatsApp</button>
+            <br><br>
+            <button class="btn-admin danger" onclick="clearAllData()">🗑️ Limpiar Todo</button>
+        </div>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="main-content" id="mainContent">
+        <!-- Los productos se mostrarán aquí -->
+    </div>
+
+    <!-- Controles de navegación -->
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" onclick="previousPage()">‹</button>
+        <button class="nav-btn" id="nextBtn" onclick="nextPage()">›</button>
+    </div>
+
+    <!-- Modal del carrito -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🛒 Mi Carrito</h3>
+                <button class="modal-close" onclick="closeCart()">&times;</button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-total" id="cartTotal" style="display: none;">
+                Total: $0.00
+            </div>
+            <div id="cartActions" style="display: none;">
+                <button class="whatsapp-btn" onclick="sendToWhatsApp()">
+                    💬 Enviar Pedido por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // --- DATOS INICIALES ---
+    let products = [
+        // Rodio Plateado
+        { id: 1, name: "ANILLO DAM.", code: "YZLFJU239065", material: "rodio-plateado", type: "anillos-dama", price: 18000, wholesalePrice: 10500, image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=400&fit=crop" },
+        { id: 2, name: "ARETE TOPO", code: "YNJUZ38013", material: "rodio-plateado", type: "aretes-topo", price: 12000, wholesalePrice: 7000, image: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=400&h=400&fit=crop" },
+        { id: 3, name: "BRAZALETE DAMA", code: "RP001", material: "rodio-plateado", type: "brazaletes-dama", price: 15000, wholesalePrice: 9000, image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=400&fit=crop" },
+        { id: 4, name: "CADENA DAMA", code: "RP002", material: "rodio-plateado", type: "cadenas-dama", price: 16000, wholesalePrice: 9600, image: "https://images.unsplash.com/photo-1635767582909-78bb30f68e7d?w=400&h=400&fit=crop" },
+        { id: 5, name: "CADENA HOMBRE", code: "RP003", material: "rodio-plateado", type: "cadenas-hombre", price: 22000, wholesalePrice: 13200, image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=400&fit=crop" },
+        
+        // Rodio Dorado
+        { id: 6, name: "ARETE TOPO", code: "YQJUZ470988", material: "rodio-dorado", type: "aretes-topo", price: 24000, wholesalePrice: 14400, image: "https://images.unsplash.com/photo-1635767582909-78bb30f68e7d?w=400&h=400&fit=crop" },
+        { id: 7, name: "CADENA HOMBRE", code: "YQJUZ293376", material: "rodio-dorado", type: "cadenas-hombre", price: 22000, wholesalePrice: 13200, image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=400&fit=crop" },
+        { id: 8, name: "CADENA DAMA", code: "YQNUZ238007", material: "rodio-dorado", type: "cadenas-dama", price: 13000, wholesalePrice: 7800, image: "https://images.unsplash.com/photo-1635767582909-78bb30f68e7d?w=400&h=400&fit=crop" },
+        { id: 9, name: "BRAZALETE DAMA", code: "RD001", material: "rodio-dorado", type: "brazaletes-dama", price: 18000, wholesalePrice: 10800, image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=400&fit=crop" },
+        { id: 10, name: "PULSERA DAMA", code: "RD002", material: "rodio-dorado", type: "pulseras-dama", price: 19000, wholesalePrice: 11400, image: "https://images.unsplash.com/photo-1594534475808-b18fc33b044e?w=400&h=400&fit=crop" },
+        
+        // Oro Ensamblado
+        { id: 11, name: "BRAZALETE DAMA", code: "YQNUZ238151", material: "oro-ensamblado", type: "brazaletes-dama", price: 21000, wholesalePrice: 12600, image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=400&fit=crop" },
+        { id: 12, name: "ANILLO DAMA", code: "OE001", material: "oro-ensamblado", type: "anillos-dama", price: 25000, wholesalePrice: 15000, image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=400&fit=crop" },
+        { id: 13, name: "CADENA DAMA", code: "OE002", material: "oro-ensamblado", type: "cadenas-dama", price: 28000, wholesalePrice: 16800, image: "https://images.unsplash.com/photo-1635767582909-78bb30f68e7d?w=400&h=400&fit=crop" },
+        
+        // Bronce
+        { id: 14, name: "PULSERA DAMA", code: "YQNUZ247115", material: "bronce", type: "pulseras-dama", price: 25000, wholesalePrice: 15000, image: "https://images.unsplash.com/photo-1594534475808-b18fc33b044e?w=400&h=400&fit=crop" },
+        { id: 15, name: "BRAZALETE DAMA", code: "BR001", material: "bronce", type: "brazaletes-dama", price: 20000, wholesalePrice: 12000, image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=400&fit=crop" },
+        
+        // Acero
+        { id: 16, name: "COLLAR ACERO", code: "AC001", material: "acero", type: "collares", price: 19000, wholesalePrice: 11400, image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=400&fit=crop" },
+        { id: 17, name: "CADENA HOMBRE", code: "AC002", material: "acero", type: "cadenas-hombre", price: 24000, wholesalePrice: 14400, image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=400&fit=crop" }
+    ];
+
+    let filteredProducts = [...products];
+    let currentPage = 0;
+    let productsPerPage = 2;
+    let totalPages = 0;
+    let cart = [];
+    let whatsappNumber = '573242821055';
+    let isAdminLoggedIn = false;
+
+    // Credenciales de administrador
+    const ADMIN_CREDENTIALS = {
+        username: 'admin',
+        password: 'trendy2024'
+    };
+
+    // Nombres de materiales
+    const materialNames = {
+        'rodio-plateado': 'RODIO PLATEADO',
+        'rodio-dorado': 'RODIO DORADO',
+        'oro-ensamblado': 'ORO ENSAMBLADO',
+        'bronce': 'BRONCE',
+        'acero': 'ACERO'
+    };
+
+    // Nombres de tipos de productos
+    const typeNames = {
+        'anillos-dama': 'Anillos dama',
+        'aretes-topo': 'Aretes topo',
+        'aretes-gancho': 'Aretes gancho',
+        'brazaletes-dama': 'Brazaletes dama',
+        'cadenas-dama': 'Cadenas dama',
+        'cadenas-hombre': 'Cadenas hombre',
+        'candongas-dama': 'Candongas dama',
+        'dijes-dama': 'Dijes dama',
+        'earcuffs': 'Earcuffs',
+        'gargantillas': 'Gargantillas',
+        'huggies': 'Huggies',
+        'juegos-dama': 'Juegos dama',
+        'pulseras-dama': 'Pulseras dama',
+        'tobilleras-dama': 'Tobilleras dama',
+        'topos': 'Topos',
+        'accesorios-cabello': 'Accesorios para cabello',
+        'collares': 'Collares'
+    };
+
+    // --- FUNCIONES DE AUTENTICACIÓN ---
+    function showAdminLogin() {
+        if (isAdminLoggedIn) {
+            toggleAdmin();
+        } else {
+            document.getElementById('loginModal').classList.add('active');
+            document.getElementById('adminUser').focus();
+        }
+    }
+
+    function closeAdminLogin() {
+        document.getElementById('loginModal').classList.remove('active');
+        document.getElementById('loginError').classList.remove('show');
+        document.getElementById('adminUser').value = '';
+        document.getElementById('adminPass').value = '';
+    }
+
+    function validateLogin(event) {
+        event.preventDefault();
+        
+        const username = document.getElementById('adminUser').value.trim();
+        const password = document.getElementById('adminPass').value.trim();
+        const errorDiv = document.getElementById('loginError');
+
+        if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+            // Credenciales correctas
+            isAdminLoggedIn = true;
+            closeAdminLogin();
+            toggleAdmin();
+            
+            // Actualizar botón de admin
+            const adminBtn = document.querySelector('.admin-btn');
+            adminBtn.innerHTML = '👨‍💼 Admin ✅';
+            adminBtn.classList.add('active');
+        } else {
+            // Credenciales incorrectas
+            errorDiv.classList.add('show');
+            document.getElementById('adminPass').value = '';
+            document.getElementById('adminPass').focus();
+            
+            // Ocultar error después de 3 segundos
+            setTimeout(() => {
+                errorDiv.classList.remove('show');
+            }, 3000);
+        }
+    }
+
+    function logoutAdmin() {
+        isAdminLoggedIn = false;
+        
+        // Cerrar panel de admin
+        document.getElementById('adminPanel').classList.remove('open');
+        document.getElementById('overlay').classList.remove('show');
+        
+        // Actualizar botón de admin
+        const adminBtn = document.querySelector('.admin-btn');
+        adminBtn.innerHTML = '👨‍💼 Admin';
+        adminBtn.classList.remove('active');
+        
+        alert('🔒 Sesión de administrador cerrada exitosamente');
+    }
+
+    // --- FUNCIONES DE NAVEGACIÓN ---
+    function calculatePages() {
+        totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+        if (totalPages === 0) totalPages = 1;
+        if (currentPage >= totalPages) currentPage = totalPages - 1;
+        if (currentPage < 0) currentPage = 0;
+        updatePageInfo();
+        updateNavButtons();
+    }
+
+    function updatePageInfo() {
+        const pageInfo = document.getElementById('pageInfo');
+        pageInfo.textContent = `${currentPage + 1} / ${totalPages}`;
+    }
+
+    function updateNavButtons() {
+        document.getElementById('prevBtn').disabled = currentPage === 0;
+        document.getElementById('nextBtn').disabled = currentPage === totalPages - 1;
+    }
+
+    function previousPage() {
+        if (currentPage > 0) {
+            currentPage--;
+            renderProducts();
+        }
+    }
+
+    function nextPage() {
+        if (currentPage < totalPages - 1) {
+            currentPage++;
+            renderProducts();
+        }
+    }
+
+    // --- FUNCIONES DE RENDERIZADO ---
+    function renderProducts() {
+        const mainContent = document.getElementById('mainContent');
+        
+        calculatePages();
+        
+        const startIndex = currentPage * productsPerPage;
+        const endIndex = startIndex + productsPerPage;
+        const pageProducts = filteredProducts.slice(startIndex, endIndex);
+
+        if (pageProducts.length === 0) {
+            mainContent.innerHTML = '<div style="text-align: center; padding: 50px; color: #666;">No hay productos disponibles</div>';
+            return;
+        }
+
+        mainContent.innerHTML = pageProducts.map(product => `
+            <div class="product-card">
+                <div class="product-image-container">
+                    <div class="home-icon">🏠</div>
+                    <div class="heart-icon">❤️</div>
+                    <div class="view-icon" onclick="viewProduct(${product.id})">👁️</div>
+                    <img src="${product.image}" alt="${product.name}" class="product-image" 
+                         onerror="this.src='https://via.placeholder.com/400x400/f0f0f0/999?text=Sin+Imagen'">
+                </div>
+                <div class="product-info">
+                    <div class="material-tag">${materialNames[product.material] || product.material}</div>
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-code">${product.code || 'Sin código'}</div>
+                    <div class="price-section">
+                        <div class="suggested-price">PRECIO SUGERIDO DE VENTA: COP$ ${product.price.toLocaleString('es-CO')}</div>
+                        <div class="wholesale-price">COP$ ${product.wholesalePrice.toLocaleString('es-CO')}</div>
+                    </div>
+                    <button class="add-cart-btn" onclick="addToCart(${product.id})">
+                        🛒 Agregar al Carrito
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function updateCategoryCounts() {
+        document.getElementById('count-todos').textContent = products.length;
+        document.getElementById('count-rodio-plateado').textContent = products.filter(p => p.material === 'rodio-plateado').length;
+        document.getElementById('count-rodio-dorado').textContent = products.filter(p => p.material === 'rodio-dorado').length;
+        document.getElementById('count-oro-ensamblado').textContent = products.filter(p => p.material === 'oro-ensamblado').length;
+        document.getElementById('count-bronce').textContent = products.filter(p => p.material === 'bronce').length;
+        document.getElementById('count-acero').textContent = products.filter(p => p.material === 'acero').length;
+    }
+
+    // --- FUNCIONES DEL MENÚ ---
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('show');
+        
+        // Cerrar panel de admin si está abierto
+        document.getElementById('adminPanel').classList.remove('open');
+    }
+
+    function closeSidebars() {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('adminPanel').classList.remove('open');
+        document.getElementById('overlay').classList.remove('show');
+    }
+
+    function toggleSubmenu(material) {
+        const submenu = document.getElementById(`submenu-${material}`);
+        const menuItem = document.querySelector(`[data-category="${material}"]`);
+        
+        if (submenu.classList.contains('open')) {
+            // Cerrar submenú
+            submenu.classList.remove('open');
+            menuItem.classList.remove('open');
+        } else {
+            // Cerrar todos los submenús
+            document.querySelectorAll('.submenu').forEach(sub => {
+                sub.classList.remove('open');
+            });
+            document.querySelectorAll('.menu-item.has-submenu').forEach(item => {
+                item.classList.remove('open');
+            });
+            
+            // Abrir el seleccionado
+            submenu.classList.add('open');
+            menuItem.classList.add('open');
+            
+            // Generar contenido del submenú
+            generateSubmenu(material);
+        }
+    }
+
+    function generateSubmenu(material) {
+        const submenu = document.getElementById(`submenu-${material}`);
+        const materialProducts = products.filter(p => p.material === material);
+        
+        // Obtener tipos únicos para este material
+        const uniqueTypes = [...new Set(materialProducts.map(p => p.type))];
+        
+        submenu.innerHTML = uniqueTypes.map(type => {
+            const typeCount = materialProducts.filter(p => p.type === type).length;
+            return `
+                <div class="submenu-item" onclick="filterByMaterialAndType('${material}', '${type}')" 
+                     data-material="${material}" data-type="${type}">
+                    <span>${typeNames[type] || type}</span>
+                    <span class="item-count">${typeCount}</span>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function filterByMaterialAndType(material, type) {
+        // Actualizar estado visual del menú
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        document.querySelectorAll('.submenu-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        document.querySelector(`[data-material="${material}"][data-type="${type}"]`).classList.add('active');
+
+        // Filtrar productos por material y tipo
+        filteredProducts = products.filter(p => p.material === material && p.type === type);
+
+        currentPage = 0;
+        renderProducts();
+        closeSidebars();
+    }
+
+    function filterByCategory(category) {
+        // Actualizar estado visual del menú
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        document.querySelectorAll('.submenu-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        
+        // Cerrar todos los submenús
+        document.querySelectorAll('.submenu').forEach(sub => {
+            sub.classList.remove('open');
+        });
+        document.querySelectorAll('.menu-item.has-submenu').forEach(item => {
+            item.classList.remove('open');
+        });
+        
+        document.querySelector(`[data-category="${category}"]`).classList.add('active');
+
+        // Filtrar productos
+        if (category === 'todos') {
+            filteredProducts = [...products];
+        } else {
+            filteredProducts = products.filter(p => p.material === category);
+        }
+
+        currentPage = 0;
+        renderProducts();
+        closeSidebars();
+    }
+
+    // --- FUNCIONES DEL PANEL DE ADMINISTRACIÓN ---
+    function toggleAdmin() {
+        if (!isAdminLoggedIn) {
+            showAdminLogin();
+            return;
+        }
+
+        const adminPanel = document.getElementById('adminPanel');
+        const overlay = document.getElementById('overlay');
+        
+        if (adminPanel.classList.contains('open')) {
+            // Cerrar panel de admin
+            adminPanel.classList.remove('open');
+            overlay.classList.remove('show');
+        } else {
+            // Abrir panel de admin
+            adminPanel.classList.add('open');
+            overlay.classList.add('show');
+            
+            // Cargar lista de productos en admin
+            loadAdminProductList();
+        }
+        
+        // Cerrar sidebar si está abierto
+        document.getElementById('sidebar').classList.remove('open');
+    }
+
+    function loadAdminProductList() {
+        const productList = document.getElementById('productList');
+        productList.innerHTML = products.map(product => `
+            <div class="product-admin-item">
+                <h5>${product.name}</h5>
+                <p>Código: ${product.code}</p>
+                <p>Material: ${materialNames[product.material]}</p>
+                <p>Precio: COP$ ${product.wholesalePrice.toLocaleString('es-CO')}</p>
+                <button class="btn-admin" onclick="editProduct(${product.id})">Editar</button>
+                <button class="btn-admin danger" onclick="deleteProduct(${product.id})">Eliminar</button>
+            </div>
+        `).join('');
+    }
+
+    function addProduct() {
+        if (!isAdminLoggedIn) {
+            alert('❌ Acceso denegado. Debe iniciar sesión como administrador.');
+            return;
+        }
+
+        const name = document.getElementById('productName').value.trim();
+        const code = document.getElementById('productCode').value.trim();
+        const material = document.getElementById('productMaterial').value;
+        const type = document.getElementById('productType').value;
+        const price = parseInt(document.getElementById('productPrice').value) || 0;
+        const wholesalePrice = parseInt(document.getElementById('productWholesalePrice').value) || 0;
+        const image = document.getElementById('productImage').value.trim() || 'https://via.placeholder.com/400x400/f0f0f0/999?text=Sin+Imagen';
+
+        if (!name || !code) {
+            alert('Por favor completa los campos obligatorios: Nombre y Código');
+            return;
+        }
+
+        const newId = Math.max(...products.map(p => p.id)) + 1;
+        const newProduct = {
+            id: newId,
+            name,
+            code,
+            material,
+            type,
+            price,
+            wholesalePrice,
+            image
+        };
+
+        products.push(newProduct);
+        
+        // Limpiar formulario
+        document.getElementById('productName').value = '';
+        document.getElementById('productCode').value = '';
+        document.getElementById('productPrice').value = '';
+        document.getElementById('productWholesalePrice').value = '';
+        document.getElementById('productImage').value = '';
+        
+        // Actualizar vistas
+        loadAdminProductList();
+        updateCategoryCounts();
+        if (filteredProducts === products) {
+            filteredProducts = [...products];
+            renderProducts();
+        }
+        
+        alert('✅ Producto agregado exitosamente!');
+    }
+
+    function deleteProduct(productId) {
+        if (!isAdminLoggedIn) {
+            alert('❌ Acceso denegado. Debe iniciar sesión como administrador.');
+            return;
+        }
+
+        if (confirm('⚠️ ¿Estás seguro de que quieres eliminar este producto?')) {
+            products = products.filter(p => p.id !== productId);
+            
+            // Actualizar productos filtrados si el eliminado estaba incluido
+            filteredProducts = filteredProducts.filter(p => p.id !== productId);
+            
+            loadAdminProductList();
+            updateCategoryCounts();
+            renderProducts();
+            
+            alert('✅ Producto eliminado exitosamente!');
+        }
+    }
+
+    function editProduct(productId) {
+        if (!isAdminLoggedIn) {
+            alert('❌ Acceso denegado. Debe iniciar sesión como administrador.');
+            return;
+        }
+
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+        
+        const newName = prompt('Nombre:', product.name);
+        if (newName !== null) product.name = newName.trim() || product.name;
+        
+        const newCode = prompt('Código:', product.code);
+        if (newCode !== null) product.code = newCode.trim() || product.code;
+        
+        const newPrice = prompt('Precio sugerido:', product.price);
+        if (newPrice !== null && !isNaN(newPrice)) product.price = parseInt(newPrice) || product.price;
+        
+        const newWholesalePrice = prompt('Precio mayorista:', product.wholesalePrice);
+        if (newWholesalePrice !== null && !isNaN(newWholesalePrice)) product.wholesalePrice = parseInt(newWholesalePrice) || product.wholesalePrice;
+        
+        loadAdminProductList();
+        renderProducts();
+        alert('✅ Producto actualizado exitosamente!');
+    }
+
+    function updateWhatsApp() {
+        if (!isAdminLoggedIn) {
+            alert('❌ Acceso denegado. Debe iniciar sesión como administrador.');
+            return;
+        }
+
+        const newNumber = document.getElementById('whatsappConfig').value.trim();
+        if (newNumber) {
+            whatsappNumber = newNumber;
+            alert('✅ Número de WhatsApp actualizado!');
+        }
+    }
+
+    function clearAllData() {
+        if (!isAdminLoggedIn) {
+            alert('❌ Acceso denegado. Debe iniciar sesión como administrador.');
+            return;
+        }
+
+        if (confirm('⚠️ ADVERTENCIA: Esto eliminará TODOS los productos. ¿Estás seguro?')) {
+            if (confirm('❗ Esta acción NO se puede deshacer. ¿Continuar?')) {
+                products = [];
+                filteredProducts = [];
+                cart = [];
+                
+                loadAdminProductList();
+                updateCategoryCounts();
+                updateCartDisplay();
+                renderProducts();
+                
+                alert('🗑️ Todos los datos han sido eliminados.');
+            }
+        }
+    }
+
+    function viewProduct(productId) {
+        const product = products.find(p => p.id === productId);
+        if (product) {
+            alert(`📋 Detalles del producto:\n\n${product.name}\nCódigo: ${product.code}\nMaterial: ${materialNames[product.material]}\nPrecio mayorista: COP$ ${product.wholesalePrice.toLocaleString('es-CO')}`);
+        }
+    }
+
+    // --- FUNCIONES DEL CARRITO ---
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+
+        const existingItem = cart.find(item => item.id === productId);
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({
+                ...product,
+                quantity: 1
+            });
+        }
+
+        updateCartDisplay();
+
+        // Efecto visual
+        const btn = event.target;
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '✅ ¡Agregado!';
+        btn.style.background = 'linear-gradient(45deg, #4CAF50, #45a049)';
+
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.style.background = '';
+        }, 1500);
+    }
+
+    function removeFromCart(productId) {
+        cart = cart.filter(item => item.id !== productId);
+        updateCartDisplay();
+        renderCart();
+    }
+
+    function updateQuantity(productId, change) {
+        const item = cart.find(item => item.id === productId);
+        if (item) {
+            item.quantity += change;
+            if (item.quantity <= 0) {
+                removeFromCart(productId);
+            } else {
+                updateCartDisplay();
+                renderCart();
+            }
+        }
+    }
+
+    function updateCartDisplay() {
+        const cartCount = document.getElementById('cartCount');
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+        if (totalItems > 0) {
+            cartCount.textContent = totalItems;
+            cartCount.style.display = 'flex';
+        } else {
+            cartCount.style.display = 'none';
+        }
+    }
+
+    function openCart() {
+        document.getElementById('cartModal').classList.add('active');
+        renderCart();
+    }
+
+    function closeCart() {
+        document.getElementById('cartModal').classList.remove('active');
+    }
+
+    function renderCart() {
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartActions = document.getElementById('cartActions');
+
+        if (cart.length === 0) {
+            cartItems.innerHTML = '<div class="empty-cart">🛒 Tu carrito está vacío</div>';
+            cartTotal.style.display = 'none';
+            cartActions.style.display = 'none';
+            return;
+        }
+
+        const total = cart.reduce((sum, item) => sum + (item.wholesalePrice * item.quantity), 0);
+
+        cartItems.innerHTML = cart.map(item => `
+            <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                <div class="cart-item-info">
+                    <div class="cart-item-name">${item.name}</div>
+                    <div class="cart-item-price">COP$ ${item.wholesalePrice.toLocaleString('es-CO')} c/u</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">−</button>
+                        <span class="quantity-display">${item.quantity}</span>
+                        <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})">🗑️</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+        cartTotal.innerHTML = `Total: COP$ ${total.toLocaleString('es-CO')}`;
+        cartTotal.style.display = 'block';
+        cartActions.style.display = 'block';
+    }
+
+    function sendToWhatsApp() {
+        if (cart.length === 0) {
+            alert('🛒 Tu carrito está vacío');
+            return;
+        }
+
+        const total = cart.reduce((sum, item) => sum + (item.wholesalePrice * item.quantity), 0);
+
+        let message = '💎 *NUEVO PEDIDO - ROEL JOYERÍA* ✨\n\n';
+        message += '*PRODUCTOS SELECCIONADOS:*\n\n';
+
+        cart.forEach(item => {
+            message += `▪️ ${item.name}\n`;
+            message += `   📦 Código: ${item.code || 'N/A'}\n`;
+            message += `   🏷️ Material: ${materialNames[item.material]}\n`;
+            message += `   💰 Precio: COP$ ${item.wholesalePrice.toLocaleString('es-CO')} c/u\n`;
+            message += `   📦 Cantidad: ${item.quantity}\n`;
+            message += `   💵 Subtotal: COP$ ${(item.wholesalePrice * item.quantity).toLocaleString('es-CO')}\n\n`;
+        });
+
+        message += `💰 *TOTAL: COP$ ${total.toLocaleString('es-CO')}*\n\n`;
+        message += '¡Hola! Me interesa adquirir estos productos de joyería. ¿Podrías proporcionarme información sobre disponibilidad, métodos de pago y tiempos de entrega? ✨';
+
+        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
+
+        // Limpiar carrito después de enviar
+        cart = [];
+        updateCartDisplay();
+        closeCart();
+        
+        alert('📱 Pedido enviado a WhatsApp exitosamente!');
+    }
+
+    // --- NAVEGACIÓN CON TECLADO ---
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowLeft') {
+            previousPage();
+        } else if (e.key === 'ArrowRight') {
+            nextPage();
+        } else if (e.key === 'Escape') {
+            closeSidebars();
+            closeAdminLogin();
+            document.querySelectorAll('.modal.active').forEach(modal => {
+                modal.classList.remove('active');
+            });
+        } else if (e.key === 'Enter' && document.getElementById('loginModal').classList.contains('active')) {
+            // Submit login form when Enter is pressed
+            const form = document.querySelector('.login-form');
+            if (form) {
+                form.dispatchEvent(new Event('submit'));
+            }
+        }
+    });
+
+    // --- GESTOS TÁCTILES ---
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', function(e) {
+        touchStartX = e.changedTouches[0].screenX;
+    });
+
+    document.addEventListener('touchend', function(e) {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+    });
+
+    function handleSwipe() {
+        const swipeThreshold = 50;
+        const diff = touchStartX - touchEndX;
+
+        if (Math.abs(diff) > swipeThreshold) {
+            if (diff > 0) {
+                // Swipe left - next page
+                nextPage();
+            } else {
+                // Swipe right - previous page
+                previousPage();
+            }
+        }
+    }
+
+    // --- CERRAR MODALES AL HACER CLIC FUERA ---
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('modal')) {
+            e.target.classList.remove('active');
+        }
+        if (e.target.classList.contains('login-modal')) {
+            closeAdminLogin();
+        }
+    });
+
+    // --- INICIALIZACIÓN ---
+    function init() {
+        console.log('🚀 Inicializando aplicación ROEL...');
+        console.log('📦 Productos cargados:', products.length);
+        console.log('🔐 Sistema de autenticación activado');
+        
+        renderProducts();
+        updateCategoryCounts();
+        updateCartDisplay();
+        
+        // Mensaje de bienvenida para desarrolladores
+        console.log('%c💎 ROEL JOYERÍA - Sistema de Catálogo', 'color: #4CAF50; font-size: 16px; font-weight: bold;');
+        console.log('%c🔐 Credenciales de Admin:', 'color: #007bff; font-weight: bold;');
+        console.log('%c   Usuario: admin', 'color: #666;');
+        console.log('%c   Contraseña: trendy2024', 'color: #666;');
+        
+        console.log('✅ Aplicación inicializada correctamente');
+    }
+
+    // Ejecutar cuando el DOM esté listo
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+    // --- FUNCIONES ADICIONALES PARA MEJORAR LA EXPERIENCIA ---
+    
+    // Auto-focus en campos de login
+    document.getElementById('loginModal').addEventListener('transitionend', function() {
+        if (this.classList.contains('active')) {
+            document.getElementById('adminUser').focus();
+        }
+    });
+
+    // Limpiar errores al comenzar a escribir
+    document.getElementById('adminUser').addEventListener('input', function() {
+        document.getElementById('loginError').classList.remove('show');
+    });
+
+    document.getElementById('adminPass').addEventListener('input', function() {
+        document.getElementById('loginError').classList.remove('show');
+    });
+
+    // Validación de sesión al intentar usar funciones de admin
+    function checkAdminAuth() {
+        if (!isAdminLoggedIn) {
+            alert('⚠️ Acceso denegado. Debe iniciar sesión como administrador.');
+            showAdminLogin();
+            return false;
+        }
+        return true;
+    }
+
+    // Timeout de sesión (opcional - 30 minutos)
+    let sessionTimeout;
+    function resetSessionTimeout() {
+        if (sessionTimeout) clearTimeout(sessionTimeout);
+        if (isAdminLoggedIn) {
+            sessionTimeout = setTimeout(() => {
+                if (confirm('🕒 Su sesión ha expirado por inactividad. ¿Desea continuar?')) {
+                    resetSessionTimeout();
+                } else {
+                    logoutAdmin();
+                }
+            }, 30 * 60 * 1000); // 30 minutos
+        }
+    }
+
+    // Reset timeout en actividad
+    document.addEventListener('click', resetSessionTimeout);
+    document.addEventListener('keypress', resetSessionTimeout);
+
+    // Funciones de utilidad para debugging (solo en desarrollo)
+    window.roelDebug = {
+        showProducts: () => console.table(products),
+        showCart: () => console.table(cart),
+        loginAsAdmin: () => {
+            isAdminLoggedIn = true;
+            document.querySelector('.admin-btn').innerHTML = '👨‍💼 Admin ✅';
+            document.querySelector('.admin-btn').classist.add('active');
+            console.log('🔓 Acceso de administrador activado (modo debug)');
+        },
+        resetApp: () => {
+            if (confirm('¿Resetear toda la aplicación?')) {
+                location.reload();
+            }
+        }
+    };
+
+</script>
+</body>
+</html>
